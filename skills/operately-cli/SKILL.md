@@ -8,7 +8,7 @@ description: >
   startup/company operations, updating project status, tracking goal progress,
   managing async execution, or working with the open source company operating
   system.
-version: 1.11.0
+version: 1.12.0
 metadata:
   openclaw:
     requires:
@@ -94,7 +94,7 @@ If this does not print the version number, the CLI is **not installed**. Stop an
 
 Do **not** attempt to install the CLI on behalf of the user. Do **not** continue without a working CLI.
 
-This skill covers **Operately CLI 1.11.0**. For 1.11 commands, update an older CLI with `npm update -g @operately/operately-cli`.
+This skill covers **Operately CLI 1.12.0**. For 1.12 commands, update an older CLI with `npm update -g @operately/operately-cli`.
 
 Only after confirming the binary exists should you verify the session:
 
