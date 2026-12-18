@@ -655,7 +655,7 @@ operately goals create_target \
   --target-value 100000 \
   --unit "USD"
 
-# Update target value
+# Update a manual target's value
 operately goals update_target_value \
   --goal-id g1 \
   --target-id t1 \
@@ -994,13 +994,7 @@ operately goals list_discussions --goal-id g1
 
 ## Scheduling Posts
 
-Goal check-ins, project check-ins, and **space** discussions can be written now and published later. Add `--scheduled-at <datetime>` when creating them:
-
-- `operately goals create_check_in --scheduled-at ...`
-- `operately projects create_check_in --scheduled-at ...`
-- `operately spaces create_discussion --scheduled-at ...`
-
-Scheduling is not available for goal or project discussions.
+Use `--scheduled-at <datetime>` to schedule a goal or project check-in, or a discussion in a space, project, or goal.
 
 **Datetime format:** a full ISO-8601 timestamp *with a timezone offset*, and it must be in the future. A date alone (`2026-08-01`) or a time without an offset (`2026-08-01T09:00:00`) is rejected. Offsets are stored as UTC.
 
@@ -1013,7 +1007,7 @@ operately projects create_check_in \
   # or a local offset, e.g. --scheduled-at 2026-08-01T09:00:00-03:00
 ```
 
-A scheduled item stays unpublished (`state: scheduled`) until its time. Before it publishes, use the matching update command (`goals update_check_in`, `projects update_check_in`, `spaces update_discussion`) to change it:
+A scheduled item stays unpublished (`state: scheduled`) until its time. Before it publishes, use `update_check_in` or `update_discussion` in the same namespace to change it:
 
 - `--scheduled-at <new datetime>` reschedules it.
 - `--state published` publishes it now; `--state draft` turns it into a draft.
@@ -1083,7 +1077,9 @@ If `subscription_list` is missing from the `projects get` response, do not assum
 
 ### Notification Recipients on Mutations
 
-Many content mutations accept `--send-notifications-to-everyone` and repeated `--subscriber-ids` flags (check-ins, documents, discussions, goal close/reopen, etc.). Prefer targeted `--subscriber-ids` over notifying everyone.
+To notify specific people when creating a check-in, document, or discussion, pass `--send-notifications-to-everyone false` and repeat `--subscriber-ids` for each person.
+
+When editing a document or discussion, repeat `--edit-notification-recipient-ids` for each person to notify about that edit. Omitting it notifies all eligible subscribers. This flag leaves subscriptions unchanged.
 
 ## People
 
